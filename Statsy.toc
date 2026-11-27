@@ -1,0 +1,13 @@
+## Interface: 16001
+## Title: Statsy
+## Notes: Movable character statistics window for damage, crit, hit, spell damage, and healing.
+## Author: Codex
+## Version: 1.0.0
+## IconTexture: Interface\AddOns\Statsy\icon
+## SavedVariables: StatsyDB
+
+Core\Init.lua
+Stats\Calculations.lua
+UI\Frame.lua
+Events.lua
+Commands.lua
