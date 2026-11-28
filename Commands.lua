@@ -2,6 +2,7 @@ local Addon = Statsy
 local frame = Addon.frame
 
 SLASH_STATSY1 = "/statsy"
+
 SlashCmdList.STATSY = function(message)
     local command = string.lower(message or "")
 

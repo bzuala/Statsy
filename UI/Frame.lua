@@ -153,7 +153,7 @@ function Addon:UpdateLayout()
 
         if editMode then row.checkbox:Show() else row.checkbox:Hide() end
     end
-
+    
     if editMode then
         doneButton:Show()
         doneButton:ClearAllPoints()

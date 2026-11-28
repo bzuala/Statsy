@@ -3,8 +3,9 @@
 ## Notes: Movable character statistics window for damage, crit, hit, spell damage, and healing.
 ## Author: Codex
 ## Version: 1.0.0
+## Changelog: Settings are now saved separately for each character.
 ## IconTexture: Interface\AddOns\Statsy\icon
-## SavedVariables: StatsyDB
+## SavedVariablesPerCharacter: StatsyDB
 
 Core\Init.lua
 Stats\Calculations.lua
