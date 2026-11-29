@@ -6,18 +6,11 @@ function Addon:GetHitPercent(ratingType)
         ratingBonus = GetCombatRatingBonus(ratingType) or 0
     end
 
-    local modifier
-    if ratingType == self.hitMeleeRating and GetHitModifier then
-        modifier = GetHitModifier() or 0
-    elseif ratingType == self.hitRangedRating and GetRangedHitModifier then
-        modifier = GetRangedHitModifier() or 0
-    end
-
-    if not modifier then return ratingBonus end
-    if self:IsSecretValue(ratingBonus) then return ratingBonus end
-    if self:IsSecretValue(modifier) then return modifier end
-
-    return ratingBonus + modifier
+    -- These rows are hit rating, so use the contribution from rating itself.
+    -- GetHitModifier/GetRangedHitModifier include non-rating effects and can
+    -- change while the player is fighting, which makes the rating display
+    -- appear to drop in combat.
+    return ratingBonus
 end
 
 function Addon:GetSpellCrit()
@@ -45,11 +38,7 @@ function Addon:GetSpellHitPercent()
         ratingBonus = GetCombatRatingBonus(self.hitSpellRating) or 0
     end
 
-    local modifier = GetSpellHitModifier and (GetSpellHitModifier() or 0) or 0
-    if self:IsSecretValue(ratingBonus) then return ratingBonus end
-    if self:IsSecretValue(modifier) then return modifier end
-
-    return ratingBonus + modifier
+    return ratingBonus
 end
 
 function Addon:GetDamageText(isRanged)

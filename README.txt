@@ -16,6 +16,6 @@ Usage:
 - /statsy alpha  Set opacity, for example `/statsy alpha 0.75`.
 - /statsy reset  Reset its position to the center.
 
-The position, opacity, and visible stats are saved per account. The window has a dark transparent background and updates when player damage or stats change.
+The position, opacity, and visible stats are saved per account. The window has a dark transparent background and updates when player damage or stats change. Hit rows show the percentage supplied by hit rating and stay stable during combat.
 
 Code is split into `Core`, `Stats`, and `UI` modules, with event and command handling kept in their own files. Load order is defined in `Statsy.toc`.
