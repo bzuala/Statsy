@@ -42,9 +42,9 @@ Addon.rows = {
     { key = "meleeCrit", label = "Melee Crit" },
     { key = "rangedCrit", label = "Ranged Crit" },
     { key = "spellCrit", label = "Spell Crit" },
-    { key = "meleeHit", label = "Melee Hit" },
-    { key = "rangedHit", label = "Ranged Hit" },
-    { key = "spellHit", label = "Spell Hit" },
+    { key = "meleeHit", label = "Melee Hit Rating" },
+    { key = "rangedHit", label = "Ranged Hit Rating" },
+    { key = "spellHit", label = "Spell Hit Rating" },
 }
 
 Addon.events = {

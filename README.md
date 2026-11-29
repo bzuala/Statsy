@@ -7,7 +7,7 @@ Statsy is a lightweight World of Warcraft character-statistics window for the Fo
 - Melee and ranged damage
 - Spell damage and spell healing
 - Melee, ranged, and spell critical chance
-- Melee, ranged, and spell hit chance
+- Melee, ranged, and spell hit rating percentage
 - Movable window with lock/unlock controls
 - Adjustable opacity
 - Per-account saved position and visibility settings
