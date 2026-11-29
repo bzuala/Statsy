@@ -1,17 +1,71 @@
+
 local Addon = Statsy
 
+Addon.hitCache = Addon.hitCache or {}
+
+--------------------------------------------------
+-- Melee / ranged hit (cached)
+--------------------------------------------------
+
 function Addon:GetHitPercent(ratingType)
+    if not ratingType then return 0 end
+
     local ratingBonus = 0
-    if GetCombatRatingBonus and ratingType then
-        ratingBonus = GetCombatRatingBonus(ratingType) or 0
+    local modifier = 0
+
+    if GetCombatRatingBonus then
+        ratingBonus = GetCombatRatingBonus(ratingType)
     end
 
-    -- These rows are hit rating, so use the contribution from rating itself.
-    -- GetHitModifier/GetRangedHitModifier include non-rating effects and can
-    -- change while the player is fighting, which makes the rating display
-    -- appear to drop in combat.
-    return ratingBonus
+    if ratingType == self.hitMeleeRating and GetHitModifier then
+        modifier = GetHitModifier()
+    elseif ratingType == self.hitRangedRating and GetRangedHitModifier then
+        modifier = GetRangedHitModifier()
+    end
+
+    if self:IsSecretValue(ratingBonus)
+        or self:IsSecretValue(modifier) then
+        return self.hitCache[ratingType] or 0
+    end
+
+    local total = (ratingBonus or 0) + (modifier or 0)
+
+    self.hitCache[ratingType] = total
+
+    return total
 end
+
+--------------------------------------------------
+-- Spell hit (cached)
+--------------------------------------------------
+
+function Addon:GetSpellHitPercent()
+    local ratingBonus = 0
+    local modifier = 0
+
+    if GetCombatRatingBonus and self.hitSpellRating then
+        ratingBonus = GetCombatRatingBonus(self.hitSpellRating)
+    end
+
+    if GetSpellHitModifier then
+        modifier = GetSpellHitModifier()
+    end
+
+    if self:IsSecretValue(ratingBonus)
+        or self:IsSecretValue(modifier) then
+        return self.hitCache.spell or 0
+    end
+
+    local total = (ratingBonus or 0) + (modifier or 0)
+
+    self.hitCache.spell = total
+
+    return total
+end
+
+--------------------------------------------------
+-- Spell crit
+--------------------------------------------------
 
 function Addon:GetSpellCrit()
     if not GetSpellCritChance then return 0 end
@@ -32,14 +86,9 @@ function Addon:GetSpellCrit()
     return lowest or 0
 end
 
-function Addon:GetSpellHitPercent()
-    local ratingBonus = 0
-    if GetCombatRatingBonus and self.hitSpellRating then
-        ratingBonus = GetCombatRatingBonus(self.hitSpellRating) or 0
-    end
-
-    return ratingBonus
-end
+--------------------------------------------------
+-- Melee / ranged damage
+--------------------------------------------------
 
 function Addon:GetDamageText(isRanged)
     local minDamage, maxDamage
@@ -55,6 +104,10 @@ function Addon:GetDamageText(isRanged)
     return string.format("%d - %d", minDamage, maxDamage)
 end
 
+--------------------------------------------------
+-- Spell damage
+--------------------------------------------------
+
 function Addon:GetSpellDamage()
     if not GetSpellBonusDamage then return 0 end
 
@@ -69,6 +122,10 @@ function Addon:GetSpellDamage()
     return highest
 end
 
+--------------------------------------------------
+-- Spell healing
+--------------------------------------------------
+
 function Addon:GetSpellHealing()
     if GetSpellBonusHealing then
         return GetSpellBonusHealing() or 0
@@ -76,6 +133,10 @@ function Addon:GetSpellHealing()
 
     return 0
 end
+
+--------------------------------------------------
+-- Update statistics
+--------------------------------------------------
 
 function Addon:UpdateStats()
     local meleeCrit = GetCritChance and GetCritChance() or 0
